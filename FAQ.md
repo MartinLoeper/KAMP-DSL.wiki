@@ -31,10 +31,10 @@ The rules plugin creates an equinox bundle which is injected into Eclipse's equi
 A manual registration is necessary in particular if you made changes to the rule plugin's source code instead of the .karl file as described below.
 
 # What can I do with this plugin?
-You can generate code by [[writing our DSL's karl grammar into the .karl file|rule-karl-grammar]].
+You can generate code by [[writing our DSL's karl grammar into the .karl file|karl-grammar-usage]].
 Furthermore you can extend the generated source code by navigating into the rules project.
 
 You must not edit any files inside the rules project outside the src package as they might be regenerated which effectively overwrites your changes to them.
 
-You are allowed to [[write custom rules and extend existing ones|rule-source-code]] inside the src folder.
+You are allowed to [[write custom rules and extend existing ones|source-code-usage]] inside the src folder.
 Please use the *RuleProviderImpl.class* as the entry point for custom rule registration.
