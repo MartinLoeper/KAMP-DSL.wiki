@@ -21,10 +21,20 @@ It is recommended that the user uses the context menu entry and creates the rule
 Multiple .karl files will be merged into one single model at runtime.
 
 # How does the KAMP-DSL module integrate into KAMP?
-The xText editor creates a custom Eclipse plugin project (PDE Project) next to your KAMP project at runtime.
+The xText editor creates a custom Eclipse plugin project (PDE Project) next to your KAMP project at runtime. We call this the "rules" plugin.
 
 The additional project has the *-rules* suffix assigned.
-
 That means that if your KAMP file is named *MyProject*, the xText plugin is named *MyProject-rules*.
 
+The rules plugin creates an equinox bundle which is injected into Eclipse's equinox runtime each time a change to the .karl file is persisted. You can trigger a new registration by clicking the context menu item *Compile and Inject Rules*.
+
+A manual registration is necessary in particular if you made changes to the rule plugin's source code instead of the .karl file as described below.
+
 # What can I do with this plugin?
+You can generate code by writing our DSL into the .karl file.
+Furthermore you can extend the generated source code by navigating into the rules project.
+
+You must not edit any files inside the rules project outside the src package as they might be regenerated which effectively overwrites your changes to them.
+
+You are allowed to write custom rules and extend existing ones inside the src folder.
+Please use the *RuleProviderImpl.class* as the entry point for custom rule registration.
