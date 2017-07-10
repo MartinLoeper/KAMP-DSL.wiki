@@ -2,7 +2,8 @@
 We want to create a Domain-Specific Language in order to simplify some common source code patterns which are used throughout KAMP module creation.
 
 This relates primarily to:
-- Lookup methods
+- lookup methods
+- calculation methods (in the future)
 
 # How do I build the rules?
 There is a menu entry added to every KAMP project which states "Create Rule Definition File".
