@@ -36,5 +36,5 @@ Furthermore you can extend the generated source code by navigating into the rule
 
 You must not edit any files inside the rules project outside the src package as they might be regenerated which effectively overwrites your changes to them.
 
-You are allowed to write custom rules and extend existing ones inside the src folder.
+You are allowed to [[write custom rules and extend existing ones|rule-source-code]] inside the src folder.
 Please use the *RuleProviderImpl.class* as the entry point for custom rule registration.
