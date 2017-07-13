@@ -17,7 +17,7 @@ TBD
 TBD
 
 ##### Self-Test
-Explain: What is the difference between these two tules?
+Explain: What is the difference between these two rules?
 ```
 // we use the palladio component model (version 5.2)
 import "http://palladiosimulator.org/PalladioComponentModel/5.2" as pcm
@@ -25,7 +25,6 @@ import "http://palladiosimulator.org/PalladioComponentModel/5.2" as pcm
 rule backward: pcm::OperationSignature <- pcm::EntryLevelSystemCall[operationSignature__EntryLevelSystemCall];
 rule forward: pcm::EntryLevelSystemCall -> operationSignature__EntryLevelSystemCall;
 ```
-At first glance they both return pcm::EntryLevelSystemCall elements. Can you spot the difference? ;)
 
 This is basically a fundamental question concerning the understanding of Lookups. If one cannot answer it, he/she does not know how to choose between them appropriately.
 
@@ -35,12 +34,10 @@ Then, you should determine the input which is consumed by these rules respective
 
 By consuming we mean that it uses elements of this specific type as the entry point for the first lookup operation.
 
-As you might have notices, both rules return the same type: pcm::EntryLevelSystemCall.
-This is not so trivial for the first rule as you must remember that the return type of backward references is determined by the feature declared in square brackets.
+As you might have noticed, rule one returns the type: pcm::EntryLevelSystemCall and rule 2 returns the type pcm::OperationSignature.
+This is not so trivial for the first rule as you must remember that the return type of backward references is determined by the metaclass not its feature declared in square brackets.
 
-So, let's finally spot the difference:
-
-Rule 2 iterates over all marked EntryLevelSystem calls in our ResourceSet and returns their respective OperationSignatures. 
-Rule 1 on the other side, iterates over all marked OperationSignatures and returns those which are references by any EntryLevelSystem call in our whole ResourceSet.
+So, rule 2 iterates over all marked EntryLevelSystem calls in our ResourceSet and returns their respective OperationSignatures. 
+Rule 1 on the other side, iterates over all marked OperationSignatures and returns all EntryLevelSystemCalls in our whole ResourceSet that obtain a cross reference to them (through the given feature *operationSignature__EntryLevelSystemCall*).
 
 TBD: Create a schema in order to visualize
