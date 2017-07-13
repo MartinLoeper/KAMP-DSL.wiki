@@ -1,7 +1,3 @@
-TODO create a separate install config for Oxygen!!
-The team set references the Rule branches not master -> change in future
-create a new instakk guide with explicit mentions what does not work right now
-
 PART 1 (Quick Start)
 
 - Download Eclipse (Eclipse IDE for Java Developers)
@@ -126,3 +122,6 @@ TODO:
 - how to extend the generated rules (and how are the rules named... name+'Rule' classname) and limititions such as public constructor
     - one may implement a subclass or an anonymous class
 - how to insert the lookups into the tree? (PART 3)
+
+- mention a separate install config for Neon since Oxygen is the current version now and all others are deprecated!!
+- mention: the team set references the Rule branches not master -> change this in future once the module is stable
