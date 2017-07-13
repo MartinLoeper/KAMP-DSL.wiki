@@ -35,7 +35,7 @@ A manual registration is necessary in particular if you made changes to the rule
 You can generate code by [[writing our DSL's karl grammar into the .karl file|karl-grammar-usage]].
 Furthermore you can extend the generated source code by navigating into the rules project.
 
-You must not edit any files inside the rules project outside the src package as they might be regenerated which effectively overwrites your changes to them.
+You must not edit any files of the rules project which are outside the src package as they might be regenerated. That effectively overwrites your changes to them.
 
 You are allowed to [[write custom rules and extend existing ones|source-code-usage]] inside the src folder.
 Please use the *RuleProviderImpl.class* as the entry point for custom rule registration.
