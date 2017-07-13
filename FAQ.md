@@ -27,7 +27,7 @@ The xText editor creates a custom Eclipse plugin project (PDE Project) next to y
 The additional project has the *-rules* suffix assigned.
 That means that if your KAMP file is named *MyProject*, the xText plugin is named *MyProject-rules*.
 
-The rules plugin creates an equinox bundle which is injected into Eclipse's equinox runtime each time a change to the .karl file is persisted. You can trigger a new registration by clicking the context menu item *Compile and Inject Rules*.
+The rules plugin creates an equinox bundle which is injected into Eclipse's Equinox runtime each time a change to the .karl file is persisted. You can trigger a new registration by clicking the context menu item *Compile and Inject Rules*.
 
 A manual registration is necessary in particular if you made changes to the rule plugin's source code instead of the .karl file as described below.
 
