@@ -95,32 +95,34 @@ PART 1 (Quick Start)
 	- call the lookup method inside your overriden apply method
 	- you may output the result to System.out: please note that it written to the outer Eclipse console
 	- you may also output the result via a message dialog, see sample call [... snippet url with the following contents...]
+
 ```java
-		final StringBuilder message = new StringBuilder();
-	 	message.append("We found the following elements:\n");
-		Display.getDefault().syncExec(new Runnable() {
-			public void run() {
-				Shell shell = PlatformUI.getWorkbench().getActiveWorkbenchWindow().getShell();
-				MessageDialog.openInformation(shell, "Rule Lookup Result", message.toString());
-			}
-		});
+final StringBuilder message = new StringBuilder();
+message.append("We found the following elements:\n");
+Display.getDefault().syncExec(new Runnable() {
+    public void run() {
+        Shell shell = PlatformUI.getWorkbench().getActiveWorkbenchWindow().getShell();
+        MessageDialog.openInformation(shell, "Rule Lookup Result", message.toString());
+    }
+});
 ```
-	- in order to call the method appropriately, you may use the following code:
+In order to call the method appropriately, you may use the following code:
+
 ```java
-		LookupUtil.lookupMarkedObjectsWithLookupMethod(version, OperationSignature.class, org.palladiosimulator.pcm.usagemodel.EntryLevelSystemCall.class, TestRule::lookupEntryLevelSystemCallfromOperationSignature)
-			.forEach((result) -> {	
-				System.out.println("Lookup retrieved: " + result.getElement().getEntityName());
-			});
+LookupUtil.lookupMarkedObjectsWithLookupMethod(version, OperationSignature.class, org.palladiosimulator.pcm.usagemodel.EntryLevelSystemCall.class, TestRule::lookupEntryLevelSystemCallfromOperationSignature)
+    .forEach((result) -> {	
+	System.out.println("Lookup retrieved: " + result.getElement().getEntityName());
+    });
 ```
-	- do not forget to add the following inside the onRegisterReady method of your RuleProviderImpl class inside the source package: `override(new MyTestRule());`
+Do not forget to add the following inside the onRegisterReady method of your RuleProviderImpl class inside the source package: `override(new MyTestRule());`
 	
 	
-	TODO:
-	- explain how to deactivate the standard rules
-	- what happens if client code triggers an exception
-	- what are the current limititions and known bugs (e.g. one project per workspace)
-	- what exceptions might be thrown (e.g. for backreferences if kamp module does not implement the CrossReferenceProvider interface)
-	- some tricks such as displaying a MessageDialog (see snippet above)
-	- how to extend the generated rules (and how are the rules named... name+'Rule' classname) and limititions such as public constructor
-		- one may implement a subclass or an anonymous class
-	- how to insert the lookups into the tree? (PART 3)
+TODO:
+- explain how to deactivate the standard rules
+- what happens if client code triggers an exception
+- what are the current limititions and known bugs (e.g. one project per workspace)
+- what exceptions might be thrown (e.g. for backreferences if kamp module does not implement the CrossReferenceProvider interface)
+- some tricks such as displaying a MessageDialog (see snippet above)
+- how to extend the generated rules (and how are the rules named... name+'Rule' classname) and limititions such as public constructor
+    - one may implement a subclass or an anonymous class
+- how to insert the lookups into the tree? (PART 3)
