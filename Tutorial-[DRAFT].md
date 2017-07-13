@@ -19,7 +19,7 @@ After Eclipse restarts:
  * Import Launch Configuration using File -> Import -> Run/Debug -> Launch Configurations -> Select the File xxxx -> Select the KAMP launch configuration for Eclipse Applications -> OK
 	- we provide a custom launch configuration in order to limit the bundles which are loaded at startup and thus elminating errors by these unnecessary bundles
 * Run -> KAMP (use the imported launch configuration)
- ----------------------------------------------------
+
  ## PART 2 (Create a simple project)
  * Create KAMP project using File -> New -> Other... -> Plugin-Project
     * set 'Project name' e.g. MyKampProject -> Next -> Finish
