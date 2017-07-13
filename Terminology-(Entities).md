@@ -40,5 +40,7 @@ This is not so trivial for the first rule as you must remember that the return t
 So all in all: Rule 2 iterates over all marked EntryLevelSystem calls in our ResourceSet and returns their respective OperationSignatures (which are referenced through the feature *operationSignature__EntryLevelSystemCall*).
 Rule 1 on the other side, iterates over all marked OperationSignatures and returns all EntryLevelSystemCalls in our whole ResourceSet that obtain a cross reference to them (through the given feature *operationSignature__EntryLevelSystemCall*).
 
+--------------------------------------------------------
 TBD: Create a schema in order to visualize
+
 TBD: Question: Should we create a special lookup which filters the results of a BackwardReference towards the source element. This would enable semantics like: Give me all operations which are referenced by ANY EntryLevelSystemCall in our model.
