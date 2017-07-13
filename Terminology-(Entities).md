@@ -12,7 +12,9 @@ There are different types of lookups which are explained in the following subsec
 Lookups are defined i.a. in the *\*ArchitectureModelLookup* class of a KAMP module.
 
 #### ForwardReference
+TBD
 #### BackwardReference
+TBD
 
 ##### Self-Test
 Explain: What is the difference between these two tules?
@@ -40,3 +42,5 @@ So, let's finally spot the difference:
 
 Rule 2 iterates over all marked EntryLevelSystem calls in our ResourceSet and returns their respective OperationSignatures. 
 Rule 1 on the other side, iterates over all marked OperationSignatures and returns those which are references by any EntryLevelSystem call in our whole ResourceSet.
+
+TBD: Create a schema in order to visualize
