@@ -3,7 +3,7 @@ We want to create a Domain-Specific Language in order to simplify some common so
 
 This relates primarily to:
 - lookup methods
-- calculation methods (in the future)
+- modification mark insertion methods
 
 ### How do I build the rules?
 There is a menu entry added to every KAMP project which states "Create Rule Definition File".
