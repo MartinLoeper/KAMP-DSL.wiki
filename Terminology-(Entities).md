@@ -38,7 +38,7 @@ As you might have noticed, rule one returns the type: pcm::EntryLevelSystemCall 
 This is not so trivial for the first rule as you must remember that the return type of backward references is determined by the metaclass not its feature declared in square brackets.
 
 So all in all: Rule 2 iterates over all marked EntryLevelSystem calls in our ResourceSet and returns their respective OperationSignatures (which are referenced through the feature *operationSignature__EntryLevelSystemCall*).
-Rule 1 on the other side, iterates over all marked OperationSignatures and returns all EntryLevelSystemCalls in our whole ResourceSet that obtain a cross reference to them (through the given feature *operationSignature__EntryLevelSystemCall*).
+Rule 1 on the other side, iterates over all marked OperationSignatures and returns all EntryLevelSystemCalls in our whole ResourceSet that hold a cross reference to them (through the given feature *operationSignature__EntryLevelSystemCall*).
 
 --------------------------------------------------------
 TBD: Create a schema in order to visualize
